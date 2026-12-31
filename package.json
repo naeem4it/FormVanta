@@ -1,0 +1,27 @@
+{
+  "name": "formvanta",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FormVanta — No-code form builder, tables, and workflow automation platform",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev --workspace=@formvanta/web",
+    "dev:admin": "npm run dev --workspace=@formvanta/admin",
+    "build": "npm run build --workspace=@formvanta/shared && npm run build --workspace=@formvanta/db && npm run build --workspace=@formvanta/web && npm run build --workspace=@formvanta/admin",
+    "build:web": "npm run build --workspace=@formvanta/web",
+    "build:admin": "npm run build --workspace=@formvanta/admin",
+    "typecheck": "npm run typecheck --workspace=@formvanta/shared && npm run typecheck --workspace=@formvanta/web && npm run typecheck --workspace=@formvanta/admin",
+    "test": "npm run test --workspace=@formvanta/shared",
+    "db:generate": "npm run db:generate --workspace=@formvanta/db",
+    "db:migrate": "npm run db:migrate --workspace=@formvanta/db",
+    "db:push": "npm run db:push --workspace=@formvanta/db",
+    "db:seed": "npm run db:seed --workspace=@formvanta/db",
+    "db:studio": "npm run db:studio --workspace=@formvanta/db"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
